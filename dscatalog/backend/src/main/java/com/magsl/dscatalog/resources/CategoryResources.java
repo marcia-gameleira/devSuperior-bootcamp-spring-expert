@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.magsl.dscatalog.entities.Category;
+import com.magsl.dscatalog.dto.CategoryDTO;
 import com.magsl.dscatalog.services.CategoryService;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,8 +25,8 @@ public class CategoryResources {
     }
 
     @GetMapping
-    public ResponseEntity<List<Category>> findAll() {
-        List<Category> listCategories = service.findAll();
+    public ResponseEntity<List<CategoryDTO>> findAll() {
+        List<CategoryDTO> listCategories = service.findAll();
         return ResponseEntity.ok().body(listCategories);
     }
 
