@@ -1,8 +1,6 @@
 package com.magsl.dscatalog.services;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.magsl.dscatalog.dto.CategoryDTO;
 import com.magsl.dscatalog.entities.Category;
 import com.magsl.dscatalog.repositories.CategoryRepository;
+import com.magsl.dscatalog.services.exceptions.EntityNotFoundException;
 
 @Service
 public class CategoryService {
@@ -35,5 +34,12 @@ public class CategoryService {
         //     listDto.add(new CategoryDTO(cat));
         // }
         // return listDto;
+    }
+
+    @Transactional (readOnly = true)
+    public CategoryDTO findById(Long id) {
+        Category entity = repository.findById(id)
+                          .orElseThrow(() -> new EntityNotFoundException("Entity not found."));
+        return new CategoryDTO(entity);
     }
 }
